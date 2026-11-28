@@ -146,6 +146,11 @@ deletes nothing; add `--delete`, after a dry run with it, to also remove
 files that are gone locally. The password comes from the Keychain. A
 nonzero exit or a "Failed:" line means something didn't upload.
 
+The server sends no caching headers, so browsers may keep an old
+`style.css` or `theme.js`. The pages link them as `style.css?v=2` and
+`theme.js?v=2`; when you change either file, raise the number in all three
+pages so browsers fetch the new one.
+
 ### Releases
 
 Releases are signed with a Developer ID Application certificate and
